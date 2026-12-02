@@ -1,8 +1,7 @@
 # postman
+[Cloudflare Email Routing](https://developers.cloudflare.com/email-routing/) で受信したメールを、宛先アドレスごとに設定した Discord Webhook へ Embed 形式で転送する Cloudflare Email Worker です。
 
-## 概要
-
-[Cloudflare Email Routing](https://developers.cloudflare.com/email-routing/) で受信したメールを、宛先アドレスごとに設定した Discord Webhook へ Embed 形式で転送する Cloudflare Worker です。
+![Architecture Diagram](./docs/assets/diagrams.svg)
 
 ## 仕組み
 
@@ -22,8 +21,7 @@
 | 項目 | 内容 |
 |------|------|
 | 件名 | 空の場合は `(No Subject)` |
-| 本文 | プレーンテキストを優先し、無ければ HTML をそのまま使用。空の場合は `(No Body)` |
-| 本文の長さ | 2040 文字を超えた分は切り捨て（末尾に ` ...` を付与） |
+| 本文 | プレーンテキストを優先し、無ければ HTML をそのまま使用。2040 文字を超えた分は切り捨て（末尾に ` ...` を付与） |
 | 未登録の宛先 | `Address not allowed` として受信を拒否 |
 | 通知先の識別 | Embed の author に送信元アドレス、Webhook の表示名に宛先アドレスを使用 |
 
