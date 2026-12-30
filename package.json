@@ -11,10 +11,10 @@
     "deploy:prd": "wrangler deploy --env prd"
   },
   "dependencies": {
-    "postal-mime": "^4.2.1"
+    "postal-mime": "^4.3.0"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "wrangler": "^4.169.0"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   }
 }
